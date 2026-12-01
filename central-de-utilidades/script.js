@@ -65,6 +65,18 @@ function resumoInvestimento(inicial, aporte, taxa, meses) {
   ].join('\n');
 }
 
+function somarDespesas(despesas) {
+  let total = 0;
+  for (const despesa of despesas) {
+    total += despesa.valor;
+  }
+  return total;
+}
+
+function descreverDespesa(despesa) {
+  return despesa.descricao + ' — ' + moeda.format(despesa.valor);
+}
+
 function pedirNumero(mensagem, validar, erro) {
   while (true) {
     const resposta = prompt(mensagem);
@@ -126,15 +138,33 @@ function abrirFerramenta(opcao) {
 }
 
 function executarDivisor() {
-  let total = 0;
-  let valor;
+  const despesas = [];
+  let descricao;
   do {
-    valor = pedirNumero('Valor da despesa em R$ (0 encerra a lista)', numero => numero >= 0, 'Informe um valor igual ou maior que zero.');
-    if (valor === null) return;
-    total += valor;
-  } while (valor !== 0);
+    descricao = prompt('Descrição da despesa (deixe em branco para encerrar)');
+    if (descricao === null) return;
+    descricao = descricao.trim();
+    if (descricao !== '') {
+      const valor = pedirNumero('Valor da despesa em R$', numero => numero > 0, 'Informe um valor maior que zero.');
+      if (valor === null) return;
+      despesas.push({ descricao, valor });
+    }
+  } while (descricao !== '');
+
+  if (despesas.length === 0) {
+    alert('Nenhuma despesa cadastrada.');
+    return;
+  }
 
   const pessoas = pedirNumero('Quantidade de pessoas', inteiroPositivo, 'Informe um número inteiro maior que zero.');
   if (pessoas === null) return;
-  alert('Total: ' + moeda.format(total) + '\nPor pessoa: ' + moeda.format(dividirDespesas(total, pessoas)));
+  const total = somarDespesas(despesas);
+  alert([
+    'Despesas cadastradas',
+    ...despesas.map(descreverDespesa),
+    '',
+    'Total: ' + moeda.format(total),
+    'Pessoas: ' + pessoas,
+    'Por pessoa: ' + moeda.format(dividirDespesas(total, pessoas))
+  ].join('\n'));
 }
