@@ -77,94 +77,98 @@ function descreverDespesa(despesa) {
   return despesa.descricao + ' — ' + moeda.format(despesa.valor);
 }
 
-function pedirNumero(mensagem, validar, erro) {
-  while (true) {
-    const resposta = prompt(mensagem);
-    if (resposta === null) {
-      return null;
-    }
-    const numero = lerNumero(resposta);
-    if (Number.isFinite(numero) && validar(numero)) {
-      return numero;
-    } else {
-      alert(erro);
-    }
-  }
+function ligarFormulario(id, calcular) {
+  const formulario = document.getElementById(id);
+  const resultado = formulario.querySelector('output');
+
+  formulario.addEventListener('submit', evento => {
+    evento.preventDefault();
+    resultado.textContent = calcular(formulario.elements);
+  });
 }
 
-function executarDesconto() {
-  const preco = pedirNumero('Preço original em R$', valor => valor >= 0, 'Informe um preço válido, igual ou maior que zero.');
-  if (preco === null) return;
-  const taxa = pedirNumero('Desconto em %', valor => valor >= 0 && valor <= 100, 'Informe um percentual entre 0 e 100.');
-  if (taxa === null) return;
-  alert(resumoDesconto(preco, taxa));
-}
+ligarFormulario('form-desconto', campos => {
+  const preco = lerNumero(campos.preco.value);
+  const taxa = lerNumero(campos.taxa.value);
+  if (!Number.isFinite(preco) || preco < 0) return 'Informe um preço igual ou maior que zero.';
+  if (!Number.isFinite(taxa) || taxa < 0 || taxa > 100) return 'Informe um percentual de 0 a 100.';
+  return resumoDesconto(preco, taxa);
+});
 
-function executarParcelas() {
-  const total = pedirNumero('Valor da compra em R$', valor => valor > 0, 'Informe um valor maior que zero.');
-  if (total === null) return;
-  const quantidade = pedirNumero('Quantidade de parcelas', inteiroPositivo, 'Informe uma quantidade inteira maior que zero.');
-  if (quantidade === null) return;
-  alert(resumoParcelas(total, quantidade));
-}
+ligarFormulario('form-parcelas', campos => {
+  const total = lerNumero(campos.total.value);
+  const quantidade = lerNumero(campos.quantidade.value);
+  if (!(total > 0)) return 'Informe um valor de compra maior que zero.';
+  if (!inteiroPositivo(quantidade)) return 'Informe uma quantidade inteira de parcelas maior que zero.';
+  return resumoParcelas(total, quantidade);
+});
 
-function executarInvestimento() {
-  const inicial = pedirNumero('Valor inicial em R$', valor => valor >= 0, 'Informe um valor igual ou maior que zero.');
-  if (inicial === null) return;
-  const aporte = pedirNumero('Aporte mensal em R$', valor => valor >= 0, 'Informe um valor igual ou maior que zero.');
-  if (aporte === null) return;
-  const taxa = pedirNumero('Taxa mensal em %', valor => valor >= -100, 'Informe uma taxa igual ou maior que −100%.');
-  if (taxa === null) return;
-  const meses = pedirNumero('Período em meses (1 a 1200)', valor => inteiroPositivo(valor) && valor <= 1200, 'Informe um número inteiro de 1 a 1200 meses.');
-  if (meses === null) return;
-  alert(resumoInvestimento(inicial, aporte, taxa, meses));
-}
+ligarFormulario('form-investimento', campos => {
+  const inicial = lerNumero(campos.inicial.value);
+  const aporte = lerNumero(campos.aporte.value);
+  const taxa = lerNumero(campos.taxa.value);
+  const meses = lerNumero(campos.meses.value);
+  if (!(inicial >= 0) || !(aporte >= 0)) return 'Informe valores não negativos para o saldo inicial e o aporte.';
+  if (!(taxa >= -100)) return 'Informe uma taxa mensal igual ou maior que −100%.';
+  if (!inteiroPositivo(meses) || meses > 1200) return 'Informe um número inteiro de 1 a 1200 meses.';
+  return resumoInvestimento(inicial, aporte, taxa, meses);
+});
 
-function abrirFerramenta(opcao) {
-  switch (opcao) {
-    case 'desconto':
-      executarDesconto();
-      break;
-    case 'parcelas':
-      executarParcelas();
-      break;
-    case 'investimento':
-      executarInvestimento();
-      break;
-    case 'despesas':
-      executarDivisor();
-      break;
-  }
-}
+const despesas = [];
+const formularioDespesas = document.getElementById('form-despesas');
+const lista = document.getElementById('lista-despesas');
+const participantes = document.getElementById('participantes');
+const mensagem = document.getElementById('mensagem-despesas');
+const resumo = document.getElementById('resumo-despesas');
+const vazio = document.getElementById('lista-vazia');
 
-function executarDivisor() {
-  const despesas = [];
-  let descricao;
-  do {
-    descricao = prompt('Descrição da despesa (deixe em branco para encerrar)');
-    if (descricao === null) return;
-    descricao = descricao.trim();
-    if (descricao !== '') {
-      const valor = pedirNumero('Valor da despesa em R$', numero => numero > 0, 'Informe um valor maior que zero.');
-      if (valor === null) return;
-      despesas.push({ descricao, valor });
-    }
-  } while (descricao !== '');
-
-  if (despesas.length === 0) {
-    alert('Nenhuma despesa cadastrada.');
-    return;
-  }
-
-  const pessoas = pedirNumero('Quantidade de pessoas', inteiroPositivo, 'Informe um número inteiro maior que zero.');
-  if (pessoas === null) return;
+function atualizarResumo() {
   const total = somarDespesas(despesas);
-  alert([
-    'Despesas cadastradas',
-    ...despesas.map(descreverDespesa),
-    '',
-    'Total: ' + moeda.format(total),
-    'Pessoas: ' + pessoas,
-    'Por pessoa: ' + moeda.format(dividirDespesas(total, pessoas))
-  ].join('\n'));
+  const pessoas = lerNumero(participantes.value);
+  const rateio = inteiroPositivo(pessoas)
+    ? 'Por pessoa: ' + moeda.format(dividirDespesas(total, pessoas))
+    : 'Informe um número inteiro de participantes maior que zero.';
+  resumo.textContent = 'Total: ' + moeda.format(total) + '\n' + rateio;
 }
+
+function atualizarLista() {
+  lista.replaceChildren();
+  vazio.hidden = despesas.length > 0;
+  despesas.forEach((despesa, indice) => {
+    const item = document.createElement('li');
+    const texto = document.createElement('span');
+    texto.textContent = descreverDespesa(despesa);
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.textContent = 'Remover';
+    botao.setAttribute('aria-label', 'Remover ' + despesa.descricao);
+    botao.addEventListener('click', () => {
+      despesas.splice(indice, 1);
+      mensagem.textContent = 'Despesa removida.';
+      atualizarLista();
+      formularioDespesas.elements.descricao.focus();
+    });
+    item.append(texto, botao);
+    lista.append(item);
+  });
+  atualizarResumo();
+}
+
+formularioDespesas.addEventListener('submit', evento => {
+  evento.preventDefault();
+  const campos = formularioDespesas.elements;
+  const descricao = campos.descricao.value.trim();
+  const valor = lerNumero(campos.valor.value);
+  if (descricao === '' || !(valor > 0)) {
+    mensagem.textContent = 'Informe uma descrição e um valor maior que zero.';
+  } else {
+    despesas.push({ descricao, valor });
+    formularioDespesas.reset();
+    mensagem.textContent = 'Despesa adicionada.';
+    atualizarLista();
+    campos.descricao.focus();
+  }
+});
+
+participantes.addEventListener('input', atualizarResumo);
+atualizarLista();

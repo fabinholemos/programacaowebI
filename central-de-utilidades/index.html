@@ -21,31 +21,67 @@
       <section id="desconto" class="cartao" aria-labelledby="titulo-desconto">
         <h2 id="titulo-desconto">Descontos</h2>
         <p>Calcule a economia e o preço final.</p>
-        <button type="button" onclick="abrirFerramenta('desconto')">Abrir ferramenta</button>
+        <form id="form-desconto">
+          <div class="campos">
+            <label>Preço original (R$)<input name="preco" inputmode="decimal" ></label>
+            <label>Desconto (%)<input name="taxa" inputmode="decimal" ></label>
+          </div>
+          <button type="submit">Calcular desconto</button>
+          <output aria-live="polite"></output>
+        </form>
       </section>
 
       <section id="parcelas" class="cartao" aria-labelledby="titulo-parcelas">
         <h2 id="titulo-parcelas">Parcelas sem juros</h2>
         <p>Descubra quanto sai cada parcela da compra.</p>
-        <button type="button" onclick="abrirFerramenta('parcelas')">Abrir ferramenta</button>
+        <form id="form-parcelas">
+          <div class="campos">
+            <label>Valor da compra (R$)<input name="total" inputmode="decimal" ></label>
+            <label>Quantidade de parcelas<input name="quantidade" inputmode="numeric" ></label>
+          </div>
+          <button type="submit">Calcular parcelas</button>
+          <output aria-live="polite"></output>
+        </form>
       </section>
 
       <section id="investimento" class="cartao" aria-labelledby="titulo-investimento">
         <h2 id="titulo-investimento">Investimentos</h2>
         <p>Simule o saldo com rendimento e aportes mensais.</p>
-        <button type="button" onclick="abrirFerramenta('investimento')">Abrir ferramenta</button>
+        <form id="form-investimento">
+          <div class="campos">
+            <label>Valor inicial (R$)<input name="inicial" inputmode="decimal" ></label>
+            <label>Aporte mensal (R$)<input name="aporte" inputmode="decimal" ></label>
+            <label>Rendimento mensal (%)<input name="taxa" inputmode="decimal" ></label>
+            <label>Período em meses<input name="meses" inputmode="numeric" ></label>
+          </div>
+          <button type="submit">Simular investimento</button>
+          <output aria-live="polite"></output>
+        </form>
       </section>
 
       <section id="despesas" class="cartao" aria-labelledby="titulo-despesas">
         <h2 id="titulo-despesas">Divisor de despesas</h2>
         <p>Some as despesas e divida o total entre os participantes.</p>
-        <button type="button" onclick="abrirFerramenta('despesas')">Abrir ferramenta</button>
+        <form id="form-despesas">
+          <div class="campos">
+            <label>Descrição da despesa<input name="descricao" inputmode="text" ></label>
+            <label>Valor da despesa (R$)<input name="valor" inputmode="decimal" ></label>
+          </div>
+          <button type="submit">Adicionar despesa</button>
+          <p id="mensagem-despesas" role="status"></p>
+        </form>
+        <p id="lista-vazia">Nenhuma despesa adicionada.</p>
+        <ul id="lista-despesas"></ul>
+        <label for="participantes">Quantidade de participantes</label>
+        <input id="participantes" inputmode="numeric" value="2">
+        <output id="resumo-despesas" aria-live="polite"></output>
       </section>
     </div>
   </main>
   <footer class="container">
     <p>Projeto Integrador · Programação Web I</p>
     <a href="esboco.html">Ver esboço da interface</a>
+    
   </footer>
 </body>
 </html>
