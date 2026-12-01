@@ -1,0 +1,131 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #182538;
+  background: #f1f5f8;
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.container {
+  width: min(100% - 2rem, 66rem);
+  margin-inline: auto;
+}
+
+header {
+  background: #142838;
+  color: #fff;
+  padding-block: 2.25rem;
+}
+
+header h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: -.045em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+header p { color: #d9e8ef; }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+nav a {
+  border: 1px solid #7a97a7;
+  border-radius: .45rem;
+  color: #fff;
+  padding: .4rem .65rem;
+  text-decoration: none;
+}
+
+nav a:hover { background: #264659; }
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+.cartao {
+  background: #fff;
+  border: 1px solid #cad7df;
+  border-top: 4px solid #00776e;
+  border-radius: .75rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  scroll-margin-top: 1rem;
+}
+
+.cartao h2 { margin: 0; }
+.cartao > p { margin-top: .35rem; }
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem;
+  margin-bottom: .85rem;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+}
+
+input, button { font: inherit; }
+
+input {
+  display: block;
+  width: 100%;
+  margin-top: .25rem;
+  padding: .5rem;
+  border: 1px solid #8597a5;
+  border-radius: .4rem;
+  background: #fff;
+  color: inherit;
+}
+
+button {
+  background: #006960;
+  color: #fff;
+  padding: .5rem .8rem;
+  border: 0;
+  border-radius: .4rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover { background: #00524b; }
+button:disabled { opacity: .75; cursor: default; }
+:focus-visible { outline: 3px solid #a75013; outline-offset: 3px; }
+
+output, .cartao .amostra {
+  display: block;
+  background: #e9f3f1;
+  border-radius: .4rem;
+  padding: .7rem;
+  margin-top: .8rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+output:empty, #mensagem-despesas:empty, #lista-despesas:empty { display: none; }
+#mensagem-despesas { margin-block: .5rem; }
+#lista-despesas { padding-left: 1.25rem; }
+#lista-despesas li { margin-block: .45rem; overflow-wrap: anywhere; }
+#lista-despesas button { margin-left: .5rem; padding: .25rem .5rem; }
+footer { color: #42596b; padding-bottom: 1.25rem; }
+footer a { color: #006960; }
+
+@media (max-width: 700px) {
+  .grade { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 390px) {
+  .campos { grid-template-columns: 1fr; }
+}

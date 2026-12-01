@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Esboço da interface</title>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Esboço da interface</h1>
+      <p>Distribuição dos campos, botões e resultados das quatro ferramentas.</p>
+      <nav aria-label="Ferramentas"><a href="#desconto">Descontos</a><a href="#parcelas">Parcelas sem juros</a><a href="#investimento">Investimentos</a><a href="#despesas">Divisor de despesas</a></nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="grade">
+
+      <section id="desconto" class="cartao" aria-labelledby="titulo-desconto">
+        <h2 id="titulo-desconto">Descontos</h2>
+        <p>Calcule a economia e o preço final.</p>
+        <div class="campos">
+            <label>Preço original (R$)<input name="preco" inputmode="decimal" disabled></label>
+            <label>Desconto (%)<input name="taxa" inputmode="decimal" disabled></label>
+          </div>
+          <button type="button" disabled>Calcular desconto</button>
+          <p class="amostra">Preço original, desconto, economia e preço final</p>
+      </section>
+
+      <section id="parcelas" class="cartao" aria-labelledby="titulo-parcelas">
+        <h2 id="titulo-parcelas">Parcelas sem juros</h2>
+        <p>Descubra quanto sai cada parcela da compra.</p>
+        <div class="campos">
+            <label>Valor da compra (R$)<input name="total" inputmode="decimal" disabled></label>
+            <label>Quantidade de parcelas<input name="quantidade" inputmode="numeric" disabled></label>
+          </div>
+          <button type="button" disabled>Calcular parcelas</button>
+          <p class="amostra">Valor total e valor por parcela</p>
+      </section>
+
+      <section id="investimento" class="cartao" aria-labelledby="titulo-investimento">
+        <h2 id="titulo-investimento">Investimentos</h2>
+        <p>Simule o saldo com rendimento e aportes mensais.</p>
+        <div class="campos">
+            <label>Valor inicial (R$)<input name="inicial" inputmode="decimal" disabled></label>
+            <label>Aporte mensal (R$)<input name="aporte" inputmode="decimal" disabled></label>
+            <label>Rendimento mensal (%)<input name="taxa" inputmode="decimal" disabled></label>
+            <label>Período em meses<input name="meses" inputmode="numeric" disabled></label>
+          </div>
+          <button type="button" disabled>Simular investimento</button>
+          <p class="amostra">Saldo final, total investido e rendimento</p>
+      </section>
+
+      <section id="despesas" class="cartao" aria-labelledby="titulo-despesas">
+        <h2 id="titulo-despesas">Divisor de despesas</h2>
+        <p>Some as despesas e divida o total entre os participantes.</p>
+        <div class="campos">
+            <label>Descrição da despesa<input name="descricao" inputmode="text" disabled></label>
+            <label>Valor da despesa (R$)<input name="valor" inputmode="decimal" disabled></label>
+          </div>
+          <button type="button" disabled>Adicionar despesa</button>
+          <label>Participantes<input disabled></label>
+          <p class="amostra">Mercado — R$ 80,00 <button type="button" disabled>Remover</button></p>
+          <p class="amostra">Lista de despesas, total e valor por pessoa</p>
+      </section>
+    </div>
+  </main>
+  <footer class="container">
+    <p>Projeto Integrador · Programação Web I</p>
+    <a href="index.html">Voltar à central</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Central de Utilidades</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Central de Utilidades</h1>
+      <p>Quatro ferramentas para calcular descontos, parcelas, investimentos e despesas compartilhadas.</p>
+      <nav aria-label="Ferramentas"><a href="#desconto">Descontos</a><a href="#parcelas">Parcelas sem juros</a><a href="#investimento">Investimentos</a><a href="#despesas">Divisor de despesas</a></nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="grade">
+
+      <section id="desconto" class="cartao" aria-labelledby="titulo-desconto">
+        <h2 id="titulo-desconto">Descontos</h2>
+        <p>Calcule a economia e o preço final.</p>
+        <button type="button" onclick="abrirFerramenta('desconto')">Abrir ferramenta</button>
+      </section>
+
+      <section id="parcelas" class="cartao" aria-labelledby="titulo-parcelas">
+        <h2 id="titulo-parcelas">Parcelas sem juros</h2>
+        <p>Descubra quanto sai cada parcela da compra.</p>
+        <button type="button" onclick="abrirFerramenta('parcelas')">Abrir ferramenta</button>
+      </section>
+
+      <section id="investimento" class="cartao" aria-labelledby="titulo-investimento">
+        <h2 id="titulo-investimento">Investimentos</h2>
+        <p>Simule o saldo com rendimento e aportes mensais.</p>
+        <button type="button" onclick="abrirFerramenta('investimento')">Abrir ferramenta</button>
+      </section>
+
+      <section id="despesas" class="cartao" aria-labelledby="titulo-despesas">
+        <h2 id="titulo-despesas">Divisor de despesas</h2>
+        <p>Some as despesas e divida o total entre os participantes.</p>
+        <button type="button" onclick="abrirFerramenta('despesas')">Abrir ferramenta</button>
+      </section>
+    </div>
+  </main>
+  <footer class="container">
+    <p>Projeto Integrador · Programação Web I</p>
+    <a href="esboco.html">Ver esboço da interface</a>
+  </footer>
+</body>
+</html>
